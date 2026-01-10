@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Beauty Studio">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Beauty Studio - Сулуулук Салону</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>Beauty Studio</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Башкы</a></li>
+                <li><a href="#services">Кызматтар</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#about">Биз жөнүндө</a></li>
+                <li><a href="#contact">Байланыш</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Сиздин Сулуулугуңуз - Биздин Өнөрүбүз</h1>
+                <p class="hero-subtitle">Профессионалдуу мастерлер менен сиздин сулуулугуңузду ачып көрсөтөбүз</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openBookingModal()">
+                        <i class="fas fa-calendar-alt"></i>
+                        Заказ берүү
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToServices()">
+                        <i class="fas fa-arrow-down"></i>
+                        Кызматтар
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1">
+                    <i class="fas fa-cut"></i>
+                    <span>Чач кесүү</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-spa"></i>
+                    <span>Массаж</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-paint-brush"></i>
+                    <span>Макияж</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg-animation"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Биздин Кызматтар</h2>
+                <p>Сиз үчүн эң мыкты кызматтарды сунуштайбыз</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Чач кесүү жана стайлинг</h3>
+                    <p>Заманбап стилдер менен чачыңызды кооздоп берели</p>
+                    <div class="service-price">1500 сом</div>
+                    <button class="service-btn" onclick="selectService('Чач кесүү', 1500)">Тандоо</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Макияж</h3>
+                    <p>Кез келген окуяга профессионалдуу макияж</p>
+                    <div class="service-price">2000 сом</div>
+                    <button class="service-btn" onclick="selectService('Макияж', 2000)">Тандоо</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Массаж жана СПА</h3>
+                    <p>Эс алуу жана релаксация үчүн</p>
+                    <div class="service-price">2500 сом</div>
+                    <button class="service-btn" onclick="selectService('Массаж', 2500)">Тандоо</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3>Маникюр жана Педикюр</h3>
+                    <p>Колуңуз жана бутуңуз үчүн кам көрүү</p>
+                    <div class="service-price">1200 сом</div>
+                    <button class="service-btn" onclick="selectService('Маникюр', 1200)">Тандоо</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Кашты түзөө</h3>
+                    <p>Кашыңызды кооз формага келтирели</p>
+                    <div class="service-price">800 сом</div>
+                    <button class="service-btn" onclick="selectService('Каш түзөө', 800)">Тандоо</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Чач боёо</h3>
+                    <p>Жаңы түс менен жаңы сиз</p>
+                    <div class="service-price">3000 сом</div>
+                    <button class="service-btn" onclick="selectService('Чач боёо', 3000)">Тандоо</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Биздин Иштер</h2>
+                <p>Кардарларыбыздын сулуу өзгөрүүлөрү</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-image"></i>
+                        <span>Чач кесүү</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-image"></i>
+                        <span>Макияж</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-image"></i>
+                        <span>Маникюр</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <i class="fas fa-image"></i>
+                        <span>СПА</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Beauty Studio жөнүндө</h2>
+                    <p>Биз 2020-жылдан бери кардарларыбызга эң жогорку сапаттагы кызматтарды көрсөтүп келебиз. Биздин команда тажрыйбалуу мастерлерден турат, алар өз ишин сүйүшөт жана ар бир кардарга жеке мамиле кылышат.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Бактылуу кардар</p>
+                        </div>
+                        <div class="stat">
+                            <h3>4+</h3>
+                            <p>Жыл тажрыйба</p>
+                        </div>
+                        <div class="stat">
+                            <h3>6</h3>
+                            <p>Кызмат түрү</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-placeholder">
+                        <i class="fas fa-users"></i>
+                        <span>Биздин команда</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Байланыш</h2>
+                <p>Биз менен байланышыңыз</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Дарек</h4>
+                            <p>Бишкек ш., Чүй проспекти 123</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+996 555 123 456</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Иш убактысы</h4>
+                            <p>Дүйшөмбү - Жекшемби: 9:00 - 20:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Атыңыз" required>
+                        <input type="tel" placeholder="Телефон номериңиз" required>
+                        <textarea placeholder="Кабар" rows="5"></textarea>
+                        <button type="submit" class="btn-primary">Жөнөтүү</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Beauty Studio</h3>
+                    <p>Сиздин сулуулугуңуз - биздин өнөрүбүз</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Кызматтар</h4>
+                    <ul>
+                        <li><a href="#services">Чач кесүү</a></li>
+                        <li><a href="#services">Макияж</a></li>
+                        <li><a href="#services">Массаж</a></li>
+                        <li><a href="#services">Маникюр</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Байланыш</h4>
+                    <p><i class="fas fa-phone"></i> +996 555 312 233</p>
+                    <p><i class="fas fa-envelope"></i> info@beautystudio.kg</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Бишкек ш., Чүй проспекти 123</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Beauty Studio. Бардык укуктар корголгон.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Заказ берүү</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Атыңыз:</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон:</label>
+                    <input type="tel" id="clientPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Кызмат:</label>
+                    <select id="serviceSelect" required>
+                        <option value="">Кызматты тандаңыз</option>
+                        <option value="Чач кесүү">Чач кесүү - 1500 сом</option>
+                        <option value="Макияж">Макияж - 2000 сом</option>
+                        <option value="Массаж">Массаж - 2500 сом</option>
+                        <option value="Маникюр">Маникюр - 1200 сом</option>
+                        <option value="Каш түзөө">Каш түзөө - 800 сом</option>
+                        <option value="Чач боёо">Чач боёо - 3000 сом</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Күнү:</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Убакыт:</label>
+                    <select id="bookingTime" required>
+                        <option value="">Убакытты тандаңыз</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                        <option value="19:00">19:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Кошумча маалымат:</label>
+                    <textarea id="additionalInfo" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Заказ берүү</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
